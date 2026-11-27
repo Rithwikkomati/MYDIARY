@@ -1,5 +1,5 @@
 import React,{useEffect,useState} from 'react';import{createRoot}from'react-dom/client';import{BookHeart,Lock,LogOut,Plus,Trash2}from'lucide-react';import'./style.css';
-const API=(import.meta.env.VITE_API_URL||'http://localhost:5000/api').replace(/\/$/,'');
+const API='https://mydiary-4fxb.onrender.com/api';
 function App(){const[token,setToken]=useState(localStorage.getItem('mydiary_token')||'');const[email,setEmail]=useState('');const[password,setPassword]=useState('');const[entries,setEntries]=useState([]);const[title,setTitle]=useState('');const[content,setContent]=useState('');const[error,setError]=useState('');const[busy,setBusy]=useState(false);
 async function call(path,opts={}){const r=await fetch(API+path,{...opts,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(opts.headers||{})}});const data=await r.json().catch(()=>({}));if(!r.ok)throw Error(data.message||'Request failed');return data}
 async function load(){try{setEntries(await call('/entries'))}catch(e){setError(e.message)}}
